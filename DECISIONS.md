@@ -191,3 +191,37 @@ Every decision in this project was made to:
 3. Avoid fake data or fabricated social proof.
 4. Ensure the page works correctly from 390px to 1440px.
 5. Meet the assessment's explicit requirements: hero, CTA, product demo, micro-interaction, responsive design.
+
+---
+
+## Assessment Q&A
+
+### Q1 — Why this ingestion strategy over the obvious alternative?
+
+The dashboard renders code as structured JSX (`<CodeLine>` components with explicit `number`, `code`, and `alert` props) rather than parsing a raw string or fetching a file at runtime.
+
+The rejected alternative was a syntax-highlighted code string dropped into a `<pre>` block. That approach is simpler to write but gives no control over individual lines — you cannot highlight line 4 with an amber border, animate it, or attach semantic meaning to it. Treating each line as a component made the "issue detected" callout a first-class UI element rather than a CSS hack over a text blob. The trade-off is that the code content is hardcoded; for a live product you'd replace this with an AST-aware renderer, but for a demonstrating a concept on a landing page, hardcoded and readable beats dynamic and opaque.
+
+---
+
+### Q2 — One trade-off made under the time limit, and what I'd do with a real week
+
+**Trade-off:** The mobile dashboard stacks the code panel and AI panel vertically with no tab switching. On a 390px screen the user has to scroll to see the AI result below the code, which breaks the "everything in one view" promise of the product.
+
+**With a real week:** I'd add a two-tab toggle on mobile ("Code" / "Analysis") so both panels are full-width and switchable without scrolling. The active tab would be remembered per file. I'd also wire the file list in the sidebar to actually change which code snippet is displayed, so the dashboard feels genuinely interactive rather than static.
+
+---
+
+### Q3 — Where I used AI tools, and what I personally verified or changed
+
+AI (Antigravity / Claude) was used to:
+- Generate the initial component scaffolding and Tailwind class combinations for the dashboard layout.
+- Suggest the `useInView` + `setTimeout` pattern for the scroll-triggered animation.
+- Draft first versions of the copy (hero headline, feature descriptions).
+
+What I verified and changed personally:
+- **Copy:** The AI's first hero headline was generic ("Build better software with AI"). I rewrote it to "Ship better code with an AI teammate" — more specific, more honest about what the product actually does.
+- **Dashboard content:** The AI suggested a generic `fetchData()` example. I replaced it with the `authenticate(user)` / `generateToken` pattern because it maps directly to a real, understandable security concern.
+- **Animation timing:** The AI defaulted to a 2s delay before the analysis completes. I tuned it to 1.35s after watching it in the browser — 2s felt like the tool was slow, 1.35s felt like it was working.
+- **The `amount: 0.28` threshold on `useInView`:** The AI used `amount: 0.5` (fires when half the section is visible). At 0.5 the animation was already finishing before the user's eye reached the panel. I tested values between 0.2 and 0.4 and settled on 0.28.
+- **No fake social proof:** The AI suggested adding a "trusted by 10,000+ developers" badge. I removed it — fabricated numbers violate the assessment rules and are bad practice regardless.
