@@ -1,16 +1,58 @@
-# React + Vite
+# DevFlow AI — Landing Page
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+**Author:** Aasam Vikas Reddy  
+**Assessment:** Acdyon Technologies Frontend Assessment  
 
-Currently, two official plugins are available:
+A premium, production-quality landing page for **DevFlow AI** — an AI-powered code review and development tool.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| Tool | Version | Purpose |
+|------|---------|---------|
+| Vite | 8.x | Build tool & dev server |
+| React | 19.x | UI library |
+| Tailwind CSS | 4.x | Utility CSS |
+| Framer Motion | 13.x | Animations & micro-interactions |
+| Lucide React | 1.x | Icon library |
+| oxlint | 1.x | Fast Rust-based linter |
 
-## Expanding the Oxlint configuration
+---
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Features
+
+- 🎨 Dark navy UI with violet accent colour palette
+- ⚡ Scroll-triggered AI analysis animation (Framer Motion)
+- 📱 Fully responsive — 390px to 1440px
+- ♿ Accessible: semantic HTML, `aria-*` attributes, reduced-motion support
+- 🚀 No fake social proof — honest, specific copy throughout
+
+---
+
+## Getting Started
+
+```bash
+npm install
+npm run dev
+```
+
+Then open [http://localhost:5173](http://localhost:5173) in your browser.
+
+---
+
+## Project Structure
+
+```
+src/
+├── components/     # One file per section component
+├── App.jsx         # Root component
+├── main.jsx        # Entry point
+└── index.css       # Global styles & Tailwind imports
+```
+
+---
+
+## Design Decisions
+
+See [DECISIONS.md](./DECISIONS.md) for a full write-up of every architectural and design decision made in this project.
